@@ -5,9 +5,13 @@ import * as express from "express";
 const app = createServer();
 const port = process.env.PORT || 3000;
 
+import fs from "node:fs";
+
 // In production, serve the built SPA files
 const __dirname = import.meta.dirname;
-const distPath = path.join(__dirname, "../spa");
+const distPath = fs.existsSync(path.join(__dirname, "../spa"))
+  ? path.join(__dirname, "../spa")
+  : path.join(__dirname, "..");
 
 // Serve static files
 app.use(express.static(distPath));
