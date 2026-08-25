@@ -7,7 +7,19 @@ import { LocationSection, ProductCard, SectionHeading, WholesaleCTA } from "@/co
 import { setPageMeta } from "@/lib/seo";
 
 export default function Wholesale() {
-  useEffect(() => setPageMeta("Wholesale Gardening Products | Sasya Sanjeevini", "Enquire about bulk quantities of gardening products, manures, growing media, pots and plant stands in Bangalore."), []);
+  useEffect(() => {
+    setPageMeta({
+      title: "Wholesale Gardening Products & Bulk Manures | Sasya Sanjeevini Bangalore",
+      description: "Direct wholesale supplier for nurseries, landscapers and big projects in Bangalore. Bulk manure bags, potting soil 25kg, cocopeat 5kg blocks, planters and metal stands.",
+      keywords: [
+        "wholesale gardening supplies Bangalore",
+        "bulk manure supplier Bangalore",
+        "wholesale plant pots Bangalore",
+        "wholesale potting mix Bangalore",
+        "nursery bulk supplies Bangalore",
+      ],
+    });
+  }, []);
   const { publishedProducts } = useCatalogue();
   const bulkProducts = publishedProducts.filter((product) => ["manures-fertilizers", "growing-media", "pots-planters", "metal-stands"].includes(product.category)).slice(0, 6);
   return <>

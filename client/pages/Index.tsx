@@ -9,7 +9,25 @@ import { setPageMeta } from "@/lib/seo";
 const heroImage = "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1500&q=88";
 
 export default function Index() {
-  useEffect(() => setPageMeta("Sasya Sanjeevini | Gardening Products in Bangalore", "Explore gardening products, organic manures, potting media, pots and plant stands from Sasya Sanjeevini in Hanumantha Nagar, Bangalore."), []);
+  useEffect(() => {
+    setPageMeta({
+      title: "Sasya Sanjeevini | Gardening Products, Manures & Pots in Bangalore",
+      description: "Sasya Sanjeevini (VYOM GROUP) supplies organic manures, potting soil, cocopeat, planter pots, hanging pots & metal plant stands at wholesale prices in Hanumantha Nagar, Bangalore.",
+      keywords: [
+        "Sasya Sanjeevini",
+        "gardening products Bangalore",
+        "organic manure Bangalore",
+        "vermicompost Bangalore",
+        "goat manure Bangalore",
+        "cow manure Bangalore",
+        "potting soil Bangalore",
+        "plant stands Bangalore",
+        "plant pots Hanumantha Nagar",
+        "gardening store Basavanagudi",
+      ],
+      image: "/images/fertilizers/Goat%20Manure%20Powder.png",
+    });
+  }, []);
   const { categories, featuredProducts, publishedProducts } = useCatalogue();
   const featured = featuredProducts.length > 0 ? featuredProducts : publishedProducts.slice(0, 6);
   return (

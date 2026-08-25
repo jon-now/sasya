@@ -8,7 +8,22 @@ import { EnquiryButton } from "@/components/SiteShell";
 import { setPageMeta } from "@/lib/seo";
 
 export default function Products() {
-  useEffect(() => setPageMeta("Products | Sasya Sanjeevini Bangalore", "Browse manures, potting soil, cocopeat, pots, hanging pots and plant stands from Sasya Sanjeevini."), []);
+  useEffect(() => {
+    setPageMeta({
+      title: "Buy Gardening Products, Manures & Pots Online | Sasya Sanjeevini Bangalore",
+      description: "Browse organic goat & cow manure, vermicompost, potting soil mix, cocopeat blocks, planters and plant stands available from Sasya Sanjeevini in Bangalore.",
+      keywords: [
+        "gardening catalogue Bangalore",
+        "buy vermicompost Bangalore",
+        "buy potting soil Bangalore",
+        "buy cocopeat block Bangalore",
+        "flower pots Bangalore",
+        "plant stands Bangalore",
+        "wholesale garden supplies",
+      ],
+      image: "/images/fertilizers/POTTING%20SOIL.png",
+    });
+  }, []);
   const { categories, publishedProducts } = useCatalogue();
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get("category");

@@ -14,12 +14,64 @@ export default function ProductDetail() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    setPageMeta(
-      product ? `${product.name} | Sasya Sanjeevini` : "Product not found | Sasya Sanjeevini",
-      product
-        ? `${product.name}, available sizes and enquiry information from Sasya Sanjeevini in Bangalore.`
-        : "Explore the Sasya Sanjeevini gardening products catalogue."
-    );
+
+    if (product) {
+      const categoryName = getCategory(product.category)?.name || "Gardening Supplies";
+      const isOut = product.isAvailable === false;
+      const firstVar = product.variants[0];
+
+      const productSchema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        image: product.image.startsWith("http")
+          ? product.image
+          : `https://sasyasanjeevini.com${product.image}`,
+        description: product.description,
+        category: categoryName,
+        brand: {
+          "@type": "Brand",
+          name: "Sasya Sanjeevini",
+        },
+        offers: product.variants.map((v) => ({
+          "@type": "Offer",
+          name: `${product.name} - ${v.label}`,
+          price: v.price || 0,
+          priceCurrency: "INR",
+          availability:
+            v.isAvailable === false || isOut
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock",
+          seller: {
+            "@type": "Organization",
+            name: "Sasya Sanjeevini",
+          },
+        })),
+      };
+
+      setPageMeta({
+        title: `${product.name} | Sasya Sanjeevini Bangalore`,
+        description: `${product.description} Available at Sasya Sanjeevini in Hanumantha Nagar, Bangalore. ${
+          firstVar?.price ? `Price starts at ₹${firstVar.price}.` : "Price on enquiry."
+        }`,
+        keywords: [
+          product.name,
+          `${product.name} Bangalore`,
+          categoryName,
+          "Sasya Sanjeevini",
+          "Hanumantha Nagar plant shop",
+          ...(product.keywords || []),
+        ],
+        image: product.image,
+        type: "product",
+        schema: productSchema,
+      });
+    } else {
+      setPageMeta({
+        title: "Product Not Found | Sasya Sanjeevini",
+        description: "Explore the Sasya Sanjeevini gardening catalogue in Bangalore.",
+      });
+    }
   }, [product, slug]);
 
   if (!product) return <ProductMissing />;
